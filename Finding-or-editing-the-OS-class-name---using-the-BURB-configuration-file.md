@@ -1,9 +1,11 @@
-So I have come to a problem. My `ubuntu 14.10`, `ubuntu studio` and `bodhi linux` all have the class name `ubuntu`. So I need to change these. The [BURG configuration file](https://code.google.com/p/burg/wiki/ConfigurationVariables) is the place to look:
+So I have come to a problem. My `ubuntu 14.10`, `ubuntu studio` and `bodhi linux` all have the class name `ubuntu`. So I need to change these. 
+##Step 1 - edit BURG configuration
+The [BURG configuration file](https://code.google.com/p/burg/wiki/ConfigurationVariables) is the place to look:
 ```
 $ sudo pico /etc/default/burg
 ```
 
-There are more parameters that can be set, each is listed very nicely [here](https://code.google.com/p/burg/wiki/ConfigurationVariables). It is here that we set our parameters for BURG and hopefully this won't be re-written on update. At the of the file I entered the following:
+Here we set the parameters and each one is listed very nicely [here](https://code.google.com/p/burg/wiki/ConfigurationVariables). If BURG was written correctly then these paramaters will survie updates. At the of the file I entered the following:
 ```bash
 # daithi coombes - override os class names for linking with custom icons
 GRUB_CLASS_OVERRIDE="/dev/sda11=bodhi:/dev/sda5=studio"
@@ -18,7 +20,7 @@ if only editing one class name you can leave out the `:`
 GRUB_CLASS_OVERRIDE="{partition}={name}"
 ```
 
-
+#### Note:
 If you need to find the paths for each your partitions then its `blkid` to the rescue:
 ```bash
 $ sudo blkid 
@@ -34,3 +36,11 @@ $ sudo blkid
 /dev/sda10: LABEL="Fedora_21" UUID="a0804..." TYPE="ext4" PARTUUID="71af1..." 
 /dev/sda11: UUID="febed7..." TYPE="ext4" PARTUUID="6329c..." 
 /dev/sda12: UUID="2015-..." LABEL="TAILS 1.3 - 20150223" TYPE="iso9660" PTUUID="7c2557c3" PTTYPE="dos" PARTUUID="eaee07..." 
+```
+
+
+##Step 2 - update BURG
+now update burg
+```
+$ sudo update-burg
+```
